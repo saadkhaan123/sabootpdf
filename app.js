@@ -269,12 +269,12 @@ if (typeof document !== 'undefined') (() => {
   });
   $('sample').onclick = () => load(new File([[
     '03/11/2026, 10:02 - Messages and calls are end-to-end encrypted.',
-    '03/11/2026, 10:04 - Bilal Traders: Assalam o Alaikum, 40 chairs ready hain. Total 120,000.',
-    '03/11/2026, 10:06 - Ayesha: وعلیکم السلام، میں نے 60,000 ایڈوانس بھیج دیا ہے۔',
-    '03/11/2026, 10:09 - Bilal Traders: Received. Delivery 15 November ko hogi.',
-    '16/11/2026, 18:30 - Ayesha: Delivery abhi tak nahi aayi.\nPlease update dein.',
-    '17/11/2026, 09:12 - Bilal Traders: माफ़ कीजिए, two more days.',
-    '20/11/2026, 11:45 - Ayesha: Mera number +92 300 0000000 hai, call karein.'
+    '03/11/2026, 10:04 - Oak Furniture: Hello, your 40 chairs are ready. The total is 1,200.',
+    '03/11/2026, 10:06 - Emma: Thank you. I have sent 600 as a deposit.',
+    '03/11/2026, 10:09 - Oak Furniture: Received. We will deliver on 15 November.',
+    '16/11/2026, 18:30 - Emma: The delivery has not arrived.\nPlease send me an update.',
+    '17/11/2026, 09:12 - Oak Furniture: We are sorry. It will take two more days.',
+    '20/11/2026, 11:45 - Emma: Please call me on +1 202 555 0143.'
   ].join('\n')], 'sample-chat.txt'));
 
   if (/^https:\/\//.test(SUPPORT_URL)) { $('support').href = SUPPORT_URL; $('support').hidden = false; }
