@@ -1,6 +1,6 @@
-// Writes the three extra tool pages and sitemap.xml. Run: node build.js
+// Writes every page except index.html and sitemap.xml. Run: node build.js
 const fs = require('fs'), base = 'https://saadkhaan123.github.io/sabootpdf/';
-const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice']];
+const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['signature-resize.html', 'Signature'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice']];
 const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSync(file, `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +9,10 @@ const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSy
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${base + file}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base + file}">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -19,20 +22,22 @@ const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSy
 ${body}
 <div class="info noprint">${info.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('')}</div>
 </main>
-<footer>SabootPDF tools run on your device. No account and no upload.</footer>
-<script src="${script}"></script>
+<footer>SabootPDF tools run on your device. No account and no upload. <a href="privacy.html">Privacy and contact</a></footer>
+${script ? `<script src="${script}"></script>` : ''}
 </body>
 </html>
 `);
 
+const imageForm = (kb, w, h, sign) => `<div class="panel"><label>Images<input type="file" id="files" accept="image/*" multiple></label>
+<div class="fields"><label>Maximum size (KB)<input type="number" id="kb" value="${kb}" min="3" max="20000" list="sizes"></label><datalist id="sizes"><option value="20"><option value="50"><option value="100"><option value="200"><option value="1000"></datalist>
+<label>Width (px)<input type="number" id="w" value="${w}" min="10" max="8000" placeholder="Automatic"></label><label>Height (px)<input type="number" id="h" value="${h}" min="10" max="8000" placeholder="Automatic"></label></div>
+<label class="check"><input type="checkbox" id="sign"${sign ? ' checked' : ''}>Signature: make the paper background white</label>
+<p class="status" id="status" role="status"></p><ul class="list" id="out"></ul></div>`;
+
 page('image-size.html', 'Compress image to 20KB, 50KB, 100KB or 200KB | SabootPDF',
   'Compress a photo or signature to an exact KB limit and pixel size for application forms. Free, and your image is never uploaded.',
   'Compress an image to an exact KB limit', 'Set the limit your form asks for. Photos and signatures are resized on this device and never uploaded.',
-  `<div class="panel"><label>Images<input type="file" id="files" accept="image/*" multiple></label>
-<div class="fields"><label>Maximum size (KB)<input type="number" id="kb" value="50" min="3" max="20000" list="sizes"></label><datalist id="sizes"><option value="20"><option value="50"><option value="100"><option value="200"><option value="1000"></datalist>
-<label>Width (px)<input type="number" id="w" min="10" max="8000" placeholder="Automatic"></label><label>Height (px)<input type="number" id="h" min="10" max="8000" placeholder="Automatic"></label></div>
-<label class="check"><input type="checkbox" id="sign">Signature: make the paper background white</label>
-<p class="status" id="status" role="status"></p><ul class="list" id="out"></ul></div>`,
+  imageForm(50, '', '', false),
   [['Which size should I choose?', 'Use the limit printed on your form. Many forms ask for 20 KB for a signature and 50 to 200 KB for a photo.'], ['What if I set width and height?', 'The image is fitted inside that exact size with white space at the edges, so faces are not stretched.'], ['What format do I get?', 'A JPG file, which most forms accept.']], 'image-size.js');
 
 page('jpg-to-pdf.html', 'JPG to PDF converter, free and private | SabootPDF',
@@ -55,4 +60,14 @@ page('invoice.html', 'Free invoice generator, no sign-up | SabootPDF',
 <dl class="totals" id="totals"></dl><label>Notes and payment details<textarea id="notes" placeholder="How the client should pay"></textarea></label></div></form>`,
   [['Where is my invoice saved?', 'Only in this browser. Clearing browser data removes it, so save a PDF copy. On a shared computer, use “Clear invoice” when you finish.'], ['How do I save the PDF?', 'Press “Save as PDF”, then choose “Save as PDF” as the printer.']], 'invoice.js');
 
-fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${nav.map(([f]) => `<url><loc>${base}${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);
+page('signature-resize.html', 'Resize signature to 20KB with a white background | SabootPDF',
+  'Turn a phone photo of your signature into a clean JPG under 20KB for online forms. Whitens the paper and sets exact pixels. Never uploaded.',
+  'Resize a signature to 20 KB', 'Take a photo of your signature. This page whitens the paper and brings the file under the limit, without uploading it.',
+  imageForm(20, '', '', true),
+  [['How do I get a clear signature?', 'Sign with a dark pen on plain white paper. Take the photo in even light from directly above, then crop close to the signature.'], ['My form asks for exact pixels', 'Type the width and height from the form. The signature is fitted inside without stretching.'], ['The form still rejects the file', 'Some forms also set a minimum size. Raise the KB limit or the pixel size, and check that the form accepts JPG.']], 'image-size.js');
+
+page('privacy.html', 'Privacy and contact | SabootPDF', 'How SabootPDF handles your files: they are processed in your browser and never uploaded.',
+  'Privacy and contact', 'Your chats, images and invoices are processed in your browser. SabootPDF never receives them.', '',
+  [['What is stored', 'Only your invoice draft, in your own browser. “Clear invoice” resets it, and clearing browser data removes it. Chats and images are not stored.'], ['Tracking', 'SabootPDF sets no cookies and has no ads or analytics.'], ['Hosting', 'The site is hosted on GitHub Pages. GitHub may log visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.'], ['Contact', 'Report a problem on <a href="https://github.com/saadkhaan123/sabootpdf/issues">GitHub Issues</a>. That page is public, so do not post chats or personal files there.']], '');
+
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...nav, ['privacy.html']].map(([f]) => `<url><loc>${base}${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);

@@ -153,7 +153,7 @@ if (typeof document !== 'undefined') (() => {
       ['from', 'to', 'word'].forEach(i => { $(i).value = ''; });
       $('hide').checked = false;
       document.body.classList.add('loaded');
-      status(msgs.length.toLocaleString('en') + ' messages read from ' + file.name);
+      status(msgs.length.toLocaleString('en') + (msgs.length === 1 ? ' message' : ' messages') + ' read from ' + file.name);
       render();
     } catch (e) { status(e.message || 'The file could not be read.', true); }
   }
@@ -194,10 +194,10 @@ if (typeof document !== 'undefined') (() => {
   async function fill(box, list, id) {
     const mask = $('hide').checked ? hideNumbers : x => x, o = $('order').value;
     const frag = document.createDocumentFragment(), jobs = [];
-    let day = '';
+    let day = '', group = null;
     for (const m of list) {
       const d = isoDate(m, o);
-      if (d !== day) { frag.append(el('h3', 'day', d)); day = d; }
+      if (d !== day) { group = el('div', 'keep'); group.append(el('h3', 'day', d)); frag.append(group); day = d; }
       const r = el('article', m.sender ? 'msg' : 'msg sys');
       r.append(el('span', 'no', m.no));
       const b = el('div', 'body'), h = el('p', 'meta');
@@ -217,7 +217,9 @@ if (typeof document !== 'undefined') (() => {
           });
         } else b.append(el('p', 'fine', 'Attachment is in the export'));
       }
-      r.append(b); frag.append(r);
+      r.append(b);
+      // The day heading stays with its first message across PDF pages.
+      (group || frag).append(r); group = null;
     }
     box.append(frag);
     let failed = 0;
@@ -233,7 +235,7 @@ if (typeof document !== 'undefined') (() => {
     const id = ++run, list = selected(), doc = $('doc');
     doc.replaceChildren(cover(list));
     $('print').disabled = !list.length;
-    $('count').textContent = list.length ? list.length.toLocaleString('en') + ' messages in this PDF' : 'No messages match. Change the filters.';
+    $('count').textContent = list.length ? list.length.toLocaleString('en') + (list.length === 1 ? ' message' : ' messages') + ' in this PDF' : 'No messages match. Change the filters.';
     const show = all ? list : list.slice(0, PREVIEW), box = el('section', 'msgs');
     doc.append(box);
     if (show.length < list.length) doc.append(el('p', 'more', 'Preview shows the first ' + PREVIEW + '. The PDF includes all ' + list.length.toLocaleString('en') + '.'));

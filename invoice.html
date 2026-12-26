@@ -6,11 +6,14 @@
 <title>Free invoice generator, no sign-up | SabootPDF</title>
 <meta name="description" content="Make a clean invoice in any currency and save it as a PDF. Free, no sign-up, no watermark. Your details stay in your browser.">
 <link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/invoice.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="Free invoice generator, no sign-up | SabootPDF"><meta property="og:description" content="Make a clean invoice in any currency and save it as a PDF. Free, no sign-up, no watermark. Your details stay in your browser."><meta property="og:url" content="https://saadkhaan123.github.io/sabootpdf/invoice.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html" aria-current="page">Invoice</a></nav></header>
+<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="signature-resize.html">Signature</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html" aria-current="page">Invoice</a></nav></header>
 <main>
 <div class="noprint"><h1>Make an invoice, no sign-up</h1><p class="lead">Fill in the invoice below and save it as a PDF. Your draft is saved in this browser as you type.</p></div>
 <form id="inv"><div class="panel noprint"><div class="fields"><label>Currency<select id="cur"></select></label><label>Tax (%)<input type="number" id="tax" min="0" max="100" step="any" value="0"></label><label>Discount (%)<input type="number" id="disc" min="0" max="100" step="any" value="0"></label></div>
@@ -21,7 +24,7 @@
 <dl class="totals" id="totals"></dl><label>Notes and payment details<textarea id="notes" placeholder="How the client should pay"></textarea></label></div></form>
 <div class="info noprint"><section><h2>Where is my invoice saved?</h2><p>Only in this browser. Clearing browser data removes it, so save a PDF copy. On a shared computer, use “Clear invoice” when you finish.</p></section><section><h2>How do I save the PDF?</h2><p>Press “Save as PDF”, then choose “Save as PDF” as the printer.</p></section></div>
 </main>
-<footer>SabootPDF tools run on your device. No account and no upload.</footer>
+<footer>SabootPDF tools run on your device. No account and no upload. <a href="privacy.html">Privacy and contact</a></footer>
 <script src="invoice.js"></script>
 </body>
 </html>

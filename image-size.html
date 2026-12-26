@@ -6,21 +6,24 @@
 <title>Compress image to 20KB, 50KB, 100KB or 200KB | SabootPDF</title>
 <meta name="description" content="Compress a photo or signature to an exact KB limit and pixel size for application forms. Free, and your image is never uploaded.">
 <link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/image-size.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="Compress image to 20KB, 50KB, 100KB or 200KB | SabootPDF"><meta property="og:description" content="Compress a photo or signature to an exact KB limit and pixel size for application forms. Free, and your image is never uploaded."><meta property="og:url" content="https://saadkhaan123.github.io/sabootpdf/image-size.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html" aria-current="page">Image to KB</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav></header>
+<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html" aria-current="page">Image to KB</a><a href="signature-resize.html">Signature</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav></header>
 <main>
 <div class="noprint"><h1>Compress an image to an exact KB limit</h1><p class="lead">Set the limit your form asks for. Photos and signatures are resized on this device and never uploaded.</p></div>
 <div class="panel"><label>Images<input type="file" id="files" accept="image/*" multiple></label>
 <div class="fields"><label>Maximum size (KB)<input type="number" id="kb" value="50" min="3" max="20000" list="sizes"></label><datalist id="sizes"><option value="20"><option value="50"><option value="100"><option value="200"><option value="1000"></datalist>
-<label>Width (px)<input type="number" id="w" min="10" max="8000" placeholder="Automatic"></label><label>Height (px)<input type="number" id="h" min="10" max="8000" placeholder="Automatic"></label></div>
+<label>Width (px)<input type="number" id="w" value="" min="10" max="8000" placeholder="Automatic"></label><label>Height (px)<input type="number" id="h" value="" min="10" max="8000" placeholder="Automatic"></label></div>
 <label class="check"><input type="checkbox" id="sign">Signature: make the paper background white</label>
 <p class="status" id="status" role="status"></p><ul class="list" id="out"></ul></div>
 <div class="info noprint"><section><h2>Which size should I choose?</h2><p>Use the limit printed on your form. Many forms ask for 20 KB for a signature and 50 to 200 KB for a photo.</p></section><section><h2>What if I set width and height?</h2><p>The image is fitted inside that exact size with white space at the edges, so faces are not stretched.</p></section><section><h2>What format do I get?</h2><p>A JPG file, which most forms accept.</p></section></div>
 </main>
-<footer>SabootPDF tools run on your device. No account and no upload.</footer>
+<footer>SabootPDF tools run on your device. No account and no upload. <a href="privacy.html">Privacy and contact</a></footer>
 <script src="image-size.js"></script>
 </body>
 </html>

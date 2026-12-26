@@ -33,7 +33,9 @@ if (typeof document !== 'undefined') (() => {
   function update() {
     const d = read(), nf = new Intl.NumberFormat('en', { style: 'currency', currency: d.cur || 'USD', currencyDisplay: 'code' });
     const t = totals(d.rows, d.disc, d.tax, nf.resolvedOptions().maximumFractionDigits);
-    [...$('rows').rows].forEach((tr, i) => { tr.cells[3].textContent = nf.format(t.lines[i]); });
+    [...$('rows').rows].forEach((tr, i) => { tr.cells[3].textContent = nf.format(t.lines[i]); tr.classList.toggle('empty', !d.rows[i].item.trim() && !d.rows[i].price); });
+    // Labels of empty fields are left out of the PDF.
+    ['from', 'to', 'no', 'date', 'due', 'notes'].forEach(f => $(f).closest('label').classList.toggle('empty', !$(f).value.trim()));
     const out = [];
     const row = (k, v, c) => { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = nf.format(v); if (c) a.className = b.className = c; out.push(a, b); };
     if (t.off || t.vat) row('Subtotal', t.sub);

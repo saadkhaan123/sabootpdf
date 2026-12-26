@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize signature to 20KB with a white background | SabootPDF</title>
+<meta name="description" content="Turn a phone photo of your signature into a clean JPG under 20KB for online forms. Whitens the paper and sets exact pixels. Never uploaded.">
+<link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/signature-resize.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="Resize signature to 20KB with a white background | SabootPDF"><meta property="og:description" content="Turn a phone photo of your signature into a clean JPG under 20KB for online forms. Whitens the paper and sets exact pixels. Never uploaded."><meta property="og:url" content="https://saadkhaan123.github.io/sabootpdf/signature-resize.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="signature-resize.html" aria-current="page">Signature</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav></header>
+<main>
+<div class="noprint"><h1>Resize a signature to 20 KB</h1><p class="lead">Take a photo of your signature. This page whitens the paper and brings the file under the limit, without uploading it.</p></div>
+<div class="panel"><label>Images<input type="file" id="files" accept="image/*" multiple></label>
+<div class="fields"><label>Maximum size (KB)<input type="number" id="kb" value="20" min="3" max="20000" list="sizes"></label><datalist id="sizes"><option value="20"><option value="50"><option value="100"><option value="200"><option value="1000"></datalist>
+<label>Width (px)<input type="number" id="w" value="" min="10" max="8000" placeholder="Automatic"></label><label>Height (px)<input type="number" id="h" value="" min="10" max="8000" placeholder="Automatic"></label></div>
+<label class="check"><input type="checkbox" id="sign" checked>Signature: make the paper background white</label>
+<p class="status" id="status" role="status"></p><ul class="list" id="out"></ul></div>
+<div class="info noprint"><section><h2>How do I get a clear signature?</h2><p>Sign with a dark pen on plain white paper. Take the photo in even light from directly above, then crop close to the signature.</p></section><section><h2>My form asks for exact pixels</h2><p>Type the width and height from the form. The signature is fitted inside without stretching.</p></section><section><h2>The form still rejects the file</h2><p>Some forms also set a minimum size. Raise the KB limit or the pixel size, and check that the form accepts JPG.</p></section></div>
+</main>
+<footer>SabootPDF tools run on your device. No account and no upload. <a href="privacy.html">Privacy and contact</a></footer>
+<script src="image-size.js"></script>
+</body>
+</html>

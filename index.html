@@ -6,7 +6,10 @@
 <title>WhatsApp Chat to PDF, with photos and Urdu, Arabic, Hindi | SabootPDF</title>
 <meta name="description" content="Turn a WhatsApp chat export (.zip or .txt) into a numbered, dated PDF record. Works with photos, Urdu, Arabic and Hindi. Your chat never leaves your device.">
 <link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="Turn a WhatsApp chat into a PDF record"><meta property="og:description" content="Numbered, dated, with photos. Works with Urdu, Arabic and Hindi. Your chat never leaves your device."><meta property="og:url" content="https://saadkhaan123.github.io/sabootpdf/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--ink:#17233a;--soft:#56627a;--line:#ccd3df;--desk:#e6eaf1;--paper:#fff;--stamp:#a3262a;color-scheme:light}
 *{box-sizing:border-box}
@@ -60,18 +63,19 @@ dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 .info p,.info ol{margin:0;padding-inline-start:0;max-width:60ch}
 .info ol{padding-inline-start:1.2em}
 footer{padding-block:20px 40px;font-size:.88rem;color:var(--soft)}
-@media(max-width:800px){#work{grid-template-columns:minmax(0,1fr)}#opts{position:static}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+@media(max-width:800px){#work{grid-template-columns:minmax(0,1fr)}#opts{position:static}}
+@media screen and (max-width:800px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
 @media print{
   @page{margin:16mm 14mm 18mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt sans-serif}}
   body{background:#fff;font-size:10.5pt}
   header,footer,.intro,#drop,#status,#opts,.info,.more{display:none!important}
   main{max-width:none;padding:0}#work{display:block!important}#doc{padding:0;box-shadow:none}
-  .meta{break-after:avoid}
+  .meta{break-after:avoid}.keep{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<header><span class="brand">SabootPDF</span><nav aria-label="Tools"><a href="index.html" aria-current="page">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav><a id="support" hidden target="_blank" rel="noopener">Support this tool</a></header>
+<header><span class="brand">SabootPDF</span><nav aria-label="Tools"><a href="index.html" aria-current="page">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="signature-resize.html">Signature</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav><a id="support" hidden target="_blank" rel="noopener">Support this tool</a></header>
 <main>
   <div class="intro">
     <h1>Turn a WhatsApp chat into a PDF record</h1>
@@ -121,7 +125,7 @@ footer{padding-block:20px 40px;font-size:.88rem;color:var(--soft)}
       <p>It stays in this browser tab. There is no upload and no account, and closing the tab clears it.</p></section>
   </div>
 </main>
-<footer>SabootPDF is an independent tool. It is not affiliated with or endorsed by WhatsApp or Meta.</footer>
+<footer>SabootPDF is an independent tool. It is not affiliated with or endorsed by WhatsApp or Meta. <a href="privacy.html">Privacy and contact</a></footer>
 <script src="app.js"></script>
 </body>
 </html>
