@@ -32,7 +32,7 @@ if (typeof document !== 'undefined') (() => {
     if (!ok) { $('status').textContent = 'Enter a width and height from 15 to 100 mm.'; return; }
     const [w, h] = size(), H = 420, W = Math.round(H * w / h); C.width = W; C.height = H;
     const x = C.getContext('2d'); x.drawImage(crop(W, H), 0, 0);
-    if ($('guide').checked) { x.strokeStyle = '#a3262a'; x.lineWidth = 2; x.setLineDash([7, 6]); x.beginPath(); x.ellipse(W / 2, H * 0.46, H * 0.26, H * 0.35, 0, 0, 7); x.stroke(); }
+    if ($('guide').checked) { x.strokeStyle = '#a3262a'; x.lineWidth = 2; x.setLineDash([7, 6]); x.beginPath(); const r = w === h ? 0.3 : 0.35; x.ellipse(W / 2, H * 0.46, H * r * 0.74, H * r, 0, 0, 7); x.stroke(); }
     const L = layout(w, h, ...$('paper').value.split('x').map(Number));
     const small = place(px(w), px(h))[2] > bmp.width * 1.15;
     $('status').textContent = `${px(w)} × ${px(h)} px at 300 DPI. ${L.n} on the print sheet.` + (small ? ' This photo is low resolution at this zoom and may print blurry.' : '');

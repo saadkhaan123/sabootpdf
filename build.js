@@ -1,6 +1,7 @@
 // Writes every page except index.html, whose menu it updates and sitemap.xml. Run: node build.js
 const fs = require('fs'), base = 'https://saadkhaan123.github.io/sabootpdf/';
-const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['signature-resize.html', 'Signature'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice'], ['passport-photo.html', 'Passport photo'], ['qr-code.html', 'QR code']];
+const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['signature-resize.html', 'Signature'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice'], ['passport-photo.html', 'Passport photo'], ['qr-code.html', 'QR code'], ['guides.html', 'Guides']];
+const guides = require('./guides.js');
 const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSync(file, `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +65,7 @@ page('signature-resize.html', 'Resize signature to 20KB with a white background 
   'Turn a phone photo of your signature into a clean JPG under 20KB for online forms. Whitens the paper and sets exact pixels. Never uploaded.',
   'Resize a signature to 20 KB', 'Take a photo of your signature. This page whitens the paper and brings the file under the limit, without uploading it.',
   imageForm(20, '', '', true),
-  [['How do I get a clear signature?', 'Sign with a dark pen on plain white paper. Take the photo in even light from directly above, then crop close to the signature.'], ['My form asks for exact pixels', 'Type the width and height from the form. The signature is fitted inside without stretching.'], ['The form still rejects the file', 'Some forms also set a minimum size. Raise the KB limit or the pixel size, and check that the form accepts JPG.']], 'image-size.js');
+  [['How do I get a clear signature?', 'Sign with a dark pen on plain white paper. Take the photo in even light from directly above, then crop close to the signature.'], ['My form asks for exact pixels', 'Type the width and height from the form. The signature is fitted inside without stretching.'], ['Step-by-step help', '<a href="guide-signature-20kb.html">How to get a signature under 20 KB</a>'], ['The form still rejects the file', 'Some forms also set a minimum size. Raise the KB limit or the pixel size, and check that the form accepts JPG.']], 'image-size.js');
 
 page('passport-photo.html', 'Passport photo maker: 2x2 inch and 35x45 mm, free | SabootPDF',
   'Crop a photo to passport size and get a 4x6 or A4 print sheet. 2x2 inch, 35x45 mm or custom. Free, and your photo is never uploaded.',
@@ -75,7 +76,7 @@ page('passport-photo.html', 'Passport photo maker: 2x2 inch and 35x45 mm, free |
 <div class="fields" id="custom" hidden><label>Width (mm)<input type="number" id="cw" min="15" max="100" step="any" value="35"></label><label>Height (mm)<input type="number" id="ch" min="15" max="100" step="any" value="45"></label></div>
 <div class="photo" id="editor" hidden><canvas id="view" aria-label="Photo preview. Drag to move, or use the sliders."></canvas><div><label>Zoom<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label><label>Left and right<input type="range" id="x" min="0" max="100" step="0.1" value="50"></label><label>Up and down<input type="range" id="y" min="0" max="100" step="0.1" value="50"></label><label class="check"><input type="checkbox" id="guide" checked>Show face guide (not saved)</label></div></div>
 <p class="status" id="status" role="status"></p><div class="bar"><button type="button" class="main" id="sheet">Save print sheet</button><button type="button" id="one">Save one photo</button></div></form>`,
-  [['How do I print it at the right size?', 'Print the sheet on matching paper at 100% or “Actual size”. Turn off “Fit to page”, then measure one photo before cutting.'], ['Will my photo be accepted?', 'This tool sets the size only. Head size, background, lighting and age of the photo also matter, so check the official rules for your country. The oval is a rough guide.'], ['Does it change my face or background?', 'No. Many passport offices reject edited photos, so it only crops and resizes.']], 'passport-photo.js');
+  [['How do I print it at the right size?', 'Print the sheet on matching paper at 100% or “Actual size”. Turn off “Fit to page”, then measure one photo before cutting.'], ['Will my photo be accepted?', 'This tool sets the size only. Head size, background, lighting and age of the photo also matter, so check the official rules for your country. The oval is a rough guide.'], ['Printing help', '<a href="guide-print-passport-photo.html">How to print passport photos at the right size</a>'], ['Does it change my face or background?', 'No. Many passport offices reject edited photos, so it only crops and resizes.']], 'passport-photo.js');
 
 page('qr-code.html', 'Free QR code generator that never expires | SabootPDF',
   'Make a QR code for a link, text or Wi-Fi. It never expires, has no sign-up and no tracking. Save as PNG or SVG.',
@@ -90,8 +91,15 @@ page('privacy.html', 'Privacy and contact | SabootPDF', 'How SabootPDF handles y
   'Privacy and contact', 'Your chats, images and invoices are processed in your browser. SabootPDF never receives them.', '',
   [['What is stored', 'Only your invoice draft, in your own browser. “Clear invoice” resets it, and clearing browser data removes it. Chats and images are not stored.'], ['Tracking', 'SabootPDF sets no cookies and has no ads or analytics.'], ['Hosting', 'The site is hosted on GitHub Pages. GitHub may log visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.'], ['Contact', 'Report a problem on <a href="https://github.com/saadkhaan123/sabootpdf/issues">GitHub Issues</a>. That page is public, so do not post chats or personal files there.']], '');
 
+const link = g => `<li><a href="${g.file}">${g.short}</a><p>${g.desc}</p></li>`;
+page('guides.html', 'Guides: passport photos, signatures and WhatsApp chats | SabootPDF', 'Step-by-step guides for printing passport photos, shrinking a signature and saving a WhatsApp chat as a PDF.',
+  'Guides', 'Short, practical steps for the jobs people use these tools for.', `<ul class="panel guides">${guides.map(link).join('')}</ul>`, [], '');
+for (const g of guides) page(g.file, g.short + ' | SabootPDF', g.desc, g.short, g.lead,
+  `<article class="panel text"><p><a href="${g.tool[0]}">${g.tool[1]}</a>. It is free and runs in your browser.</p>${g.body}
+<h2>More guides</h2><ul>${guides.filter(x => x !== g).map(x => `<li><a href="${x.file}">${x.short}</a></li>`).join('')}</ul></article>`, [], '');
+
 // Keep the home page menu in step with the other pages.
 const home = fs.readFileSync('index.html', 'utf8');
 fs.writeFileSync('index.html', home.replace(/<nav aria-label="Tools">.*?<\/nav>/s, () => `<nav aria-label="Tools">${nav.map(([f, n]) => `<a href="${f}"${f === 'index.html' ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`));
 
-fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...nav, ['privacy.html']].map(([f]) => `<url><loc>${base}${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...nav, ...guides.map(g => [g.file]), ['privacy.html']].map(([f]) => `<url><loc>${base}${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);

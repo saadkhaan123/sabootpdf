@@ -32,3 +32,5 @@ td{padding:5px 4px;border-bottom:1px solid var(--line)}.num,.num input{text-alig
 .photo{display:grid;grid-template-columns:auto minmax(200px,1fr);gap:24px;align-items:start;margin:16px 0}.photo canvas{max-width:100%;touch-action:none;cursor:move;border:1px solid var(--line)}
 input[type=range]{padding:0!important;border:0!important}#qr{display:block;max-width:100%;margin:16px 0;border:1px solid var(--line)}
 @media(max-width:640px){.photo{grid-template-columns:minmax(0,1fr)}}
+.text{max-width:760px}.text h2{font-size:1.3rem;margin:28px 0 6px}.text p,.text li{max-width:66ch}.text li{margin:4px 0}.text table{min-width:0;margin:10px 0}.text td{padding:8px 12px 8px 4px;vertical-align:top}.text td:nth-child(2){width:auto}
+.guides{list-style:none}.guides li{padding:10px 0}.guides a{font-weight:600;font-size:1.1rem}.guides p{margin:2px 0;color:var(--soft)}
