@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Chat to PDF, with photos and Urdu, Arabic, Hindi | SabootPDF</title>
+<meta name="description" content="Turn a WhatsApp chat export (.zip or .txt) into a numbered, dated PDF record. Works with photos, Urdu, Arabic and Hindi. Your chat never leaves your device.">
+<link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+:root{--ink:#17233a;--soft:#56627a;--line:#ccd3df;--desk:#e6eaf1;--paper:#fff;--stamp:#a3262a;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,"Noto Sans","Noto Naskh Arabic",sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:18px}
+.brand{font-weight:700;font-size:1.15rem;margin-inline-end:auto}nav{display:flex;flex-wrap:wrap;gap:6px 20px}nav a{color:var(--ink)}nav [aria-current]{font-weight:700;text-decoration:none}
+a{color:var(--stamp)}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:28px 0 12px;max-width:18ch;text-wrap:balance}
+.lead{max-width:58ch;margin:0 0 24px;color:var(--soft)}
+#drop{background:var(--paper);border:2px dashed var(--soft);border-radius:6px;padding:28px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+#drop.over{border-color:var(--stamp)}
+#drop p{margin:0;flex-basis:100%}
+.btn,button{font:inherit;font-weight:600;border:1px solid var(--ink);border-radius:5px;padding:11px 18px;cursor:pointer;background:var(--paper);color:var(--ink)}
+.btn,#print{background:var(--ink);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#file:focus-visible+.btn,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+#status{min-height:1.5em;margin:10px 0;color:var(--soft)}
+#status.bad{color:var(--stamp);font-weight:600}
+#work{display:none;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.loaded #work{display:grid}
+.loaded .intro{display:none}
+.loaded #drop{padding:14px 18px}
+.loaded #drop p{display:none}
+#opts{display:grid;gap:12px;position:sticky;top:12px}
+#opts label{display:grid;gap:3px;font-size:.9rem;font-weight:600}
+#opts .check{display:flex;gap:8px;align-items:center;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#opts input:not([type=checkbox]),select{font:inherit;width:100%;min-width:0;padding:8px;border:1px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink)}
+#orderNote{margin:0;font-size:.85rem;color:var(--stamp)}
+#count{margin:0;font-size:.9rem}
+#doc{background:var(--paper);padding:clamp(18px,5vw,52px);box-shadow:0 1px 3px #17233a33}
+.cover{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:20px}
+.cover h2{font-size:1.6rem;line-height:1.2;margin:0 0 16px}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px;margin:0;font-size:.92rem}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.fine,.more{font-size:.84rem;color:var(--soft)}
+.day{font-size:.95rem;margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line);break-after:avoid}
+.msg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:7px 0}
+.no{color:var(--stamp);font-size:.82rem;line-height:1.8;font-variant-numeric:tabular-nums;text-align:right}
+.msg p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:0 12px;font-size:.88rem}
+.meta time{color:var(--soft)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.sys .text{color:var(--soft);font-style:italic}
+.msg img{display:block;max-width:min(100%,320px);max-height:380px;margin-top:6px;break-inside:avoid}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 40px;margin:44px 0}
+.info h2{font-size:1.15rem;margin:12px 0 4px}
+.info p,.info ol{margin:0;padding-inline-start:0;max-width:60ch}
+.info ol{padding-inline-start:1.2em}
+footer{padding-block:20px 40px;font-size:.88rem;color:var(--soft)}
+@media(max-width:800px){#work{grid-template-columns:minmax(0,1fr)}#opts{position:static}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+@media print{
+  @page{margin:16mm 14mm 18mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt sans-serif}}
+  body{background:#fff;font-size:10.5pt}
+  header,footer,.intro,#drop,#status,#opts,.info,.more{display:none!important}
+  main{max-width:none;padding:0}#work{display:block!important}#doc{padding:0;box-shadow:none}
+  .meta{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header><span class="brand">SabootPDF</span><nav aria-label="Tools"><a href="index.html" aria-current="page">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a></nav><a id="support" hidden target="_blank" rel="noopener">Support this tool</a></header>
+<main>
+  <div class="intro">
+    <h1>Turn a WhatsApp chat into a PDF record</h1>
+    <p class="lead">Every message numbered and dated, with photos in place. Urdu, Arabic and Hindi print correctly. Your chat is read on this device and is never uploaded.</p>
+  </div>
+  <div id="drop">
+    <p>Drop your exported chat here (.zip or .txt)</p>
+    <input type="file" id="file" accept=".zip,.txt"><label class="btn" for="file">Choose chat file</label>
+    <button type="button" id="sample">Try a sample chat</button>
+  </div>
+  <p id="status" role="status"></p>
+
+  <div id="work">
+    <form id="opts">
+      <label>Title<input id="title" placeholder="WhatsApp conversation record"></label>
+      <div class="two">
+        <label>Reference<input id="ref" placeholder="Optional"></label>
+        <label>Prepared by<input id="by" placeholder="Optional"></label>
+      </div>
+      <div class="two">
+        <label>From<input type="date" id="from"></label>
+        <label>To<input type="date" id="to"></label>
+      </div>
+      <label>Sender<select id="person"></select></label>
+      <label>Contains word<input id="word" placeholder="e.g. payment"></label>
+      <label>Date format in the export<select id="order">
+        <option value="dmy">Day / Month / Year</option>
+        <option value="mdy">Month / Day / Year</option>
+        <option value="ymd">Year / Month / Day</option>
+      </select></label>
+      <p id="orderNote" hidden>The date format is unclear in this chat. Please check it is right.</p>
+      <label class="check"><input type="checkbox" id="photos" checked>Include photos</label>
+      <label class="check"><input type="checkbox" id="hide">Hide phone numbers</label>
+      <button id="print">Save as PDF</button>
+      <p id="count" role="status"></p>
+      <p class="fine" style="margin:0">In the print window, choose “Save as PDF” as the printer.</p>
+    </form>
+    <div id="doc"></div>
+  </div>
+
+  <div class="info">
+    <section><h2>How to export a chat</h2>
+      <ol><li>Open the chat in WhatsApp.</li><li>Android: menu, More, Export chat. iPhone: tap the contact name, then Export chat.</li><li>Choose “Include media” if you want photos.</li><li>Open the saved file here.</li></ol></section>
+    <section><h2>Can I use it in court?</h2>
+      <p>The PDF organises your export and lists the source file’s SHA-256 fingerprint. It is not a certificate, and rules differ by country. Ask your lawyer what is accepted, and keep the original phone and export.</p></section>
+    <section><h2>What happens to my chat?</h2>
+      <p>It stays in this browser tab. There is no upload and no account, and closing the tab clears it.</p></section>
+  </div>
+</main>
+<footer>SabootPDF is an independent tool. It is not affiliated with or endorsed by WhatsApp or Meta.</footer>
+<script src="app.js"></script>
+</body>
+</html>

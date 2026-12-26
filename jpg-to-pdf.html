@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PDF converter, free and private | SabootPDF</title>
+<meta name="description" content="Combine JPG, PNG and WebP images into one PDF. Reorder pages, choose A4 or Letter. Free, no sign-up, and your images are never uploaded.">
+<link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/jpg-to-pdf.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="jpg-to-pdf.html" aria-current="page">JPG to PDF</a><a href="invoice.html">Invoice</a></nav></header>
+<main>
+<div class="noprint"><h1>Combine images into one PDF</h1><p class="lead">Add JPG, PNG or WebP images, put them in order, and save one PDF. Nothing is uploaded.</p></div>
+<div class="panel"><label>Images<input type="file" id="files" accept="image/*" multiple></label>
+<div class="fields"><label>Page size<select id="size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as image</option></select></label>
+<label>Quality<select id="q"><option value="0.85">High</option><option value="0.6">Medium, smaller file</option><option value="0.35">Low, smallest file</option></select></label></div>
+<ul class="list" id="out"></ul><p class="status" id="status" role="status"></p><button class="main" id="save" disabled>Save PDF</button></div>
+<div class="info noprint"><section><h2>Can I add more images later?</h2><p>Yes. Choose images again and they are added to the end of the list.</p></section><section><h2>Is there a watermark?</h2><p>No. The PDF contains only your images.</p></section></div>
+</main>
+<footer>SabootPDF tools run on your device. No account and no upload.</footer>
+<script src="jpg-to-pdf.js"></script>
+</body>
+</html>
