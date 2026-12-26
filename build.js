@@ -13,6 +13,7 @@ const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSy
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base + file}">
+<meta property="og:image" content="https://saadkhaan123.github.io/sabootpdf/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
