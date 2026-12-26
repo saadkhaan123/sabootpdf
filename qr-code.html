@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free QR code generator that never expires | SabootPDF</title>
+<meta name="description" content="Make a QR code for a link, text or Wi-Fi. It never expires, has no sign-up and no tracking. Save as PNG or SVG.">
+<link rel="canonical" href="https://saadkhaan123.github.io/sabootpdf/qr-code.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SabootPDF">
+<meta property="og:title" content="Free QR code generator that never expires | SabootPDF"><meta property="og:description" content="Make a QR code for a link, text or Wi-Fi. It never expires, has no sign-up and no tracking. Save as PNG or SVG."><meta property="og:url" content="https://saadkhaan123.github.io/sabootpdf/qr-code.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">SabootPDF</a><nav aria-label="Tools"><a href="index.html">Chat to PDF</a><a href="image-size.html">Image to KB</a><a href="signature-resize.html">Signature</a><a href="jpg-to-pdf.html">JPG to PDF</a><a href="invoice.html">Invoice</a><a href="passport-photo.html">Passport photo</a><a href="qr-code.html" aria-current="page">QR code</a></nav></header>
+<main>
+<div class="noprint"><h1>Make a QR code that never expires</h1><p class="lead">For a link, text or your Wi-Fi. The code holds your content directly, so it does not depend on this site.</p></div>
+<form class="panel" id="form"><div class="fields"><label>Type<select id="kind"><option value="text">Link or text</option><option value="wifi">Wi-Fi</option></select></label></div>
+<div id="textBox"><label>Link or text<textarea id="text" rows="3" placeholder="https://example.com"></textarea></label></div>
+<div class="fields" id="wifiBox" hidden><label>Network name<input id="ssid" autocomplete="off"></label><label>Security<select id="sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="nopass">No password</option></select></label><label id="passBox">Wi-Fi password<input id="pass" autocomplete="off"></label></div>
+<canvas id="qr" hidden role="img" aria-label="Your QR code"></canvas><p class="status" id="status" role="status"></p><div class="bar"><button type="button" class="main" id="png" disabled>Save PNG</button><button type="button" id="svg" disabled>Save SVG for print</button></div></form>
+<div class="info noprint"><section><h2>Can I change the link later?</h2><p>No. The content is fixed inside the code. To change it, make a new code.</p></section><section><h2>How large should I print it?</h2><p>At least 2 × 2 cm for close scanning, and larger for posters. Keep the white border, and test it with your phone before printing many copies.</p></section><section><h2>Is my Wi-Fi password sent anywhere?</h2><p>No. The code is made on this device. Anyone who scans the printed code can read the password.</p></section></div>
+</main>
+<footer>SabootPDF tools run on your device. No account and no upload. <a href="privacy.html">Privacy and contact</a></footer>
+<script src="qr-code.js"></script>
+</body>
+</html>

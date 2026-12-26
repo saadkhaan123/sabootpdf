@@ -46,6 +46,16 @@ assert.deepEqual(totals([{ qty: 3, price: 19.99 }, { qty: 1, price: 0.1 }], 10, 
   assert.equal(s.slice(x, x + 4), 'xref');
   [...s.slice(x).matchAll(/(\d{10}) 00000 n/g)].forEach((m, i) => assert(s.startsWith(i + 1 + ' 0 obj', +m[1])));
 }
+const { makeQr, rs, wifi } = require('./qr-code.js'), { layout, setDpi } = require('./passport-photo.js');
+// Published worked example: "HELLO WORLD", version 1-M.
+assert.deepEqual(rs([32, 91, 11, 120, 209, 114, 220, 77, 67, 64, 236, 17, 236, 17, 236, 17], 10), [196, 35, 39, 119, 235, 215, 231, 226, 93, 23]);
+assert.equal(makeQr('a').length, 21);
+assert.equal(makeQr('x'.repeat(2331)).length, 177);
+assert.throws(() => makeQr('x'.repeat(2332)));
+assert.equal(wifi('a;b', 'p:1', 'WPA'), 'WIFI:T:WPA;S:a\\;b;P:p\\:1;;');
+assert.equal(layout(50.8, 50.8, 101.6, 152.4).n, 2);
+assert.equal(layout(35, 45, 101.6, 152.4).n, 6);
+assert.deepEqual([...setDpi(new Uint8Array([255, 216, 255, 224, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1]))].slice(13), [1, 1, 44, 1, 44]);
 (async () => {
   const z = await readZip(zip([['_chat.txt', Buffer.from('سلام '.repeat(500)), 8], ['a.jpg', Buffer.from([1, 2, 3]), 0]]));
   assert.deepEqual(z.names, ['_chat.txt', 'a.jpg']);

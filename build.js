@@ -1,6 +1,6 @@
-// Writes every page except index.html and sitemap.xml. Run: node build.js
+// Writes every page except index.html, whose menu it updates and sitemap.xml. Run: node build.js
 const fs = require('fs'), base = 'https://saadkhaan123.github.io/sabootpdf/';
-const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['signature-resize.html', 'Signature'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice']];
+const nav = [['index.html', 'Chat to PDF'], ['image-size.html', 'Image to KB'], ['signature-resize.html', 'Signature'], ['jpg-to-pdf.html', 'JPG to PDF'], ['invoice.html', 'Invoice'], ['passport-photo.html', 'Passport photo'], ['qr-code.html', 'QR code']];
 const page = (file, title, desc, h1, lead, body, info, script) => fs.writeFileSync(file, `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,8 +66,32 @@ page('signature-resize.html', 'Resize signature to 20KB with a white background 
   imageForm(20, '', '', true),
   [['How do I get a clear signature?', 'Sign with a dark pen on plain white paper. Take the photo in even light from directly above, then crop close to the signature.'], ['My form asks for exact pixels', 'Type the width and height from the form. The signature is fitted inside without stretching.'], ['The form still rejects the file', 'Some forms also set a minimum size. Raise the KB limit or the pixel size, and check that the form accepts JPG.']], 'image-size.js');
 
+page('passport-photo.html', 'Passport photo maker: 2x2 inch and 35x45 mm, free | SabootPDF',
+  'Crop a photo to passport size and get a 4x6 or A4 print sheet. 2x2 inch, 35x45 mm or custom. Free, and your photo is never uploaded.',
+  'Make a passport photo and print sheet', 'Crop your photo to the right size and save a sheet of copies to print. Your photo never leaves this device.',
+  `<form class="panel" id="form"><label>Photo<input type="file" id="file" accept="image/*"></label>
+<div class="fields"><label>Photo size<select id="size"><option value="35x45">35 × 45 mm (UK, EU, Pakistan and others)</option><option value="50.8x50.8">2 × 2 inch (US)</option><option value="custom">Custom size</option></select></label>
+<label>Print sheet<select id="paper"><option value="101.6x152.4">4 × 6 inch</option><option value="127x177.8">5 × 7 inch</option><option value="210x297">A4</option></select></label></div>
+<div class="fields" id="custom" hidden><label>Width (mm)<input type="number" id="cw" min="15" max="100" step="any" value="35"></label><label>Height (mm)<input type="number" id="ch" min="15" max="100" step="any" value="45"></label></div>
+<div class="photo" id="editor" hidden><canvas id="view" aria-label="Photo preview. Drag to move, or use the sliders."></canvas><div><label>Zoom<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label><label>Left and right<input type="range" id="x" min="0" max="100" step="0.1" value="50"></label><label>Up and down<input type="range" id="y" min="0" max="100" step="0.1" value="50"></label><label class="check"><input type="checkbox" id="guide" checked>Show face guide (not saved)</label></div></div>
+<p class="status" id="status" role="status"></p><div class="bar"><button type="button" class="main" id="sheet">Save print sheet</button><button type="button" id="one">Save one photo</button></div></form>`,
+  [['How do I print it at the right size?', 'Print the sheet on matching paper at 100% or “Actual size”. Turn off “Fit to page”, then measure one photo before cutting.'], ['Will my photo be accepted?', 'This tool sets the size only. Head size, background, lighting and age of the photo also matter, so check the official rules for your country. The oval is a rough guide.'], ['Does it change my face or background?', 'No. Many passport offices reject edited photos, so it only crops and resizes.']], 'passport-photo.js');
+
+page('qr-code.html', 'Free QR code generator that never expires | SabootPDF',
+  'Make a QR code for a link, text or Wi-Fi. It never expires, has no sign-up and no tracking. Save as PNG or SVG.',
+  'Make a QR code that never expires', 'For a link, text or your Wi-Fi. The code holds your content directly, so it does not depend on this site.',
+  `<form class="panel" id="form"><div class="fields"><label>Type<select id="kind"><option value="text">Link or text</option><option value="wifi">Wi-Fi</option></select></label></div>
+<div id="textBox"><label>Link or text<textarea id="text" rows="3" placeholder="https://example.com"></textarea></label></div>
+<div class="fields" id="wifiBox" hidden><label>Network name<input id="ssid" autocomplete="off"></label><label>Security<select id="sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="nopass">No password</option></select></label><label id="passBox">Wi-Fi password<input id="pass" autocomplete="off"></label></div>
+<canvas id="qr" hidden role="img" aria-label="Your QR code"></canvas><p class="status" id="status" role="status"></p><div class="bar"><button type="button" class="main" id="png" disabled>Save PNG</button><button type="button" id="svg" disabled>Save SVG for print</button></div></form>`,
+  [['Can I change the link later?', 'No. The content is fixed inside the code. To change it, make a new code.'], ['How large should I print it?', 'At least 2 × 2 cm for close scanning, and larger for posters. Keep the white border, and test it with your phone before printing many copies.'], ['Is my Wi-Fi password sent anywhere?', 'No. The code is made on this device. Anyone who scans the printed code can read the password.']], 'qr-code.js');
+
 page('privacy.html', 'Privacy and contact | SabootPDF', 'How SabootPDF handles your files: they are processed in your browser and never uploaded.',
   'Privacy and contact', 'Your chats, images and invoices are processed in your browser. SabootPDF never receives them.', '',
   [['What is stored', 'Only your invoice draft, in your own browser. “Clear invoice” resets it, and clearing browser data removes it. Chats and images are not stored.'], ['Tracking', 'SabootPDF sets no cookies and has no ads or analytics.'], ['Hosting', 'The site is hosted on GitHub Pages. GitHub may log visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.'], ['Contact', 'Report a problem on <a href="https://github.com/saadkhaan123/sabootpdf/issues">GitHub Issues</a>. That page is public, so do not post chats or personal files there.']], '');
+
+// Keep the home page menu in step with the other pages.
+const home = fs.readFileSync('index.html', 'utf8');
+fs.writeFileSync('index.html', home.replace(/<nav aria-label="Tools">.*?<\/nav>/s, () => `<nav aria-label="Tools">${nav.map(([f, n]) => `<a href="${f}"${f === 'index.html' ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`));
 
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...nav, ['privacy.html']].map(([f]) => `<url><loc>${base}${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);

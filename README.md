@@ -1,6 +1,6 @@
 # SabootPDF
 
-Free browser tools: WhatsApp chat to PDF, image to exact KB, JPG to PDF, and invoices. Files are processed on the device and never uploaded. No API or server.
+Free browser tools: WhatsApp chat to PDF, image to exact KB, JPG to PDF, invoices, passport photos and QR codes. Files are processed on the device and never uploaded. No API or server.
 
 Site: https://saadkhaan123.github.io/sabootpdf/
 
